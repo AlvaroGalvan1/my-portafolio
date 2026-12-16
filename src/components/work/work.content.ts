@@ -1,9 +1,8 @@
 import type { Locale } from "@/content/i18n";
 
 // The Work section's copy, en + es: one entry per job, in the owner's own
-// words. Two numbers were still open when this was written and the smaller,
-// already-published one was used: "2,000+" alerts (the story says the
-// same) and a fire-risk map "updated daily" (the story says "Daily").
+// words. Two numbers are settled to match the story above: "2,000+" alerts
+// (not 5,000+) and a fire-risk map "updated daily" (not continuously).
 export type Job = {
   org: string;
   role: string;
