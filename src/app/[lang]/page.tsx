@@ -5,6 +5,7 @@ import { heroContent } from "@/components/hero/hero.content";
 import { shellContent } from "@/components/shell/shell.content";
 import Button from "@/components/ui/Button";
 import Story from "@/components/story/Story";
+import Work from "@/components/work/Work";
 import { isLocale } from "@/content/i18n";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -41,6 +42,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           />
         </section>
         <Story lang={lang} />
+        <Work lang={lang} />
         <Testimonials lang={lang} />
         <WallTeaser lang={lang} />
         <div className="flex justify-center px-6 pb-4 pt-2">
