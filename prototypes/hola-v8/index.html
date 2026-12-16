@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hola v8 draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* One face, one ink, white paper. The light ink is the maroon at 40%,
+     the way "www." and ".com" sit in the wordmark. */
+  :root { --ink:#7a1710; --soft:rgba(122,23,16,.4); --faint:rgba(122,23,16,.12); --paper:#fff; --red:#d92b1c; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; -webkit-font-smoothing: antialiased; }
+  .soft { color: var(--soft); }
+
+  /* ---- Top bar: the wordmark ---- */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+           padding: 18px clamp(20px, 4vw, 56px); background: rgba(255,255,255,.88); backdrop-filter: blur(8px); }
+  .mark { font-weight: 700; font-size: clamp(14px, 1.5vw, 18px); letter-spacing: .02em; text-decoration: none; color: var(--ink); }
+  .mark span { font-weight: 500; color: var(--soft); }
+  nav { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 14px; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---- Hero ---- */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+          padding: 96px clamp(20px, 6vw, 96px) 120px; }
+  .hero h1 { font-weight: 700; font-size: clamp(44px, 10.5vw, 168px); line-height: .98; letter-spacing: -.03em; }
+  .hero h1 .soft { font-weight: 500; }
+  .hero p { margin-top: clamp(18px, 3svh, 32px); font-weight: 500; font-size: clamp(18px, 2.4vw, 32px); max-width: 34ch; }
+  /* The place, moved out of the headline and down into the corner. */
+  .where { position: absolute; left: clamp(20px, 6vw, 96px); bottom: 32px; font-size: 13px; line-height: 1.6; letter-spacing: .04em; }
+  .where b { font-weight: 700; color: var(--ink); }
+  .cue { position: absolute; right: clamp(20px, 6vw, 96px); bottom: 32px; font-size: 13px; letter-spacing: .04em; color: var(--soft); }
+  .cue i { display: inline-block; font-style: normal; animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+
+  /* ---- The story: a square that stays put while 1, 2, 3 play ---- */
+  .story { position: relative; height: 420svh; }
+  .stage { position: sticky; top: 0; height: 100svh; display: grid; align-items: center;
+           grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 88px);
+           padding: 72px clamp(20px, 6vw, 96px) 32px; }
+  .square { position: relative; width: min(46vw, calc(100svh - 140px)); aspect-ratio: 1; border: 1.5px solid var(--ink); }
+  .square canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .square .tag { position: absolute; left: 12px; top: 10px; font-size: 11px; letter-spacing: .08em; color: var(--soft); background: var(--paper); padding: 0 4px; }
+  .square .clock { position: absolute; right: 12px; top: 10px; font-size: 11px; letter-spacing: .08em; background: var(--paper); padding: 0 4px; }
+
+  .steps { list-style: none; padding: 0; display: grid; gap: clamp(20px, 4svh, 40px); }
+  .step { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; opacity: .22; transition: opacity .45s; }
+  .step.on { opacity: 1; }
+  .step .n { font-weight: 700; font-size: clamp(32px, 4.6vw, 72px); line-height: .9; }
+  .step h2 { font-weight: 700; font-size: clamp(20px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.01em; align-self: end; }
+  .step p { grid-column: 2; margin-top: 8px; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.5; max-width: 38ch; }
+  .step small { grid-column: 2; margin-top: 8px; font-size: 12px; letter-spacing: .06em; color: var(--soft); }
+
+  .close { min-height: 70svh; display: grid; place-items: center; text-align: center; padding: 0 24px 96px; }
+  .close h2 { font-weight: 700; font-size: clamp(28px, 5vw, 72px); line-height: 1.05; letter-spacing: -.02em; max-width: 18ch; text-wrap: balance; }
+  .close a { display: inline-block; margin-top: 32px; font-weight: 500; font-size: 16px; color: var(--ink); }
+
+  /* Phone: the square on top, the steps under it, only the current one shown. */
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .stage { grid-template-columns: 1fr; align-content: center; gap: 24px; }
+    .square { order: -1; width: min(100%, 52svh); justify-self: center; }
+    .steps { position: relative; min-height: 9.5em; }
+    .step { position: absolute; inset: 0 0 auto 0; opacity: 0; }
+    .step.on { opacity: 1; }
+    .hero h1 { font-size: clamp(44px, 15vw, 96px); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="#top"><span>www.</span>hola-soy-alvaro<span>.com</span></a>
+  <nav><a href="#story">Work</a><a href="#">About</a><a href="#">Contact</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <h1><span class="soft">Hola, soy</span><br>Álvaro</h1>
+  <p>and I build software for climate.</p>
+  <div class="where soft"><b>San Francisco, California</b><br>37.76° N, 122.42° W</div>
+  <div class="cue">scroll <i>↓</i></div>
+</section>
+
+<section class="story" id="story">
+  <div class="stage">
+    <ol class="steps">
+      <li class="step" data-step="0">
+        <span class="n">1.</span><h2>Detect</h2>
+        <p>Sensors on the grid and cameras on the ridges find a fire in its first minutes.</p>
+        <small>GRIDWARE · PANO AI</small>
+      </li>
+      <li class="step" data-step="1">
+        <span class="n">2.</span><h2>Simulate</h2>
+        <p>Models run where it will spread next, hour by hour, with the wind.</p>
+        <small>FUEGO</small>
+      </li>
+      <li class="step" data-step="2">
+        <span class="n">3.</span><h2>Watch from space</h2>
+        <p>Satellites check the same fire from orbit, one pass at a time.</p>
+        <small>HYTICOS</small>
+      </li>
+    </ol>
+    <div class="square">
+      <canvas aria-label="One fire on a grid: a sensor finds it, a model spreads it, a satellite sees it"></canvas>
+      <span class="tag">ILLUSTRATION</span>
+      <span class="clock"></span>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div>
+    <h2>Let's face this climate challenge together.</h2>
+    <a href="#">Let's talk →</a>
+  </div>
+</section>
+
+<script>
+// ---- The square: one fire on one grid, three ways of seeing it ----
+// 1. Detect: a grid of dots, a sensor on a line lights, two camera bearings cross on it.
+// 2. Simulate: cells take fire in arrival order, pushed north-east by the wind.
+// 3. Watch from space: the same cells, seen through coarse satellite pixels.
+const INK = "122,23,16", RED = "217,43,28";
+const N = 48;                       // cells per side
+const IGN = [19, 31];                // ignition cell
+const WIND = -Math.PI / 4, E = .62;
+const hash = (i, j) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); };
+const sm = x => x * x * (3 - 2 * x);
+function noise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y), fx = sm(x - i), fy = sm(y - j);
+  const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
+  return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+}
+const reach = a => (1 - E * E) / (1 - E * Math.cos(a - WIND));
+const ARR = [];
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+  const dx = i - IGN[0], dy = j - IGN[1];
+  ARR.push(Math.hypot(dx, dy) / reach(Math.atan2(dy, dx)) * (.75 + .6 * noise(i / 7, j / 7)));
+}
+const MAX_S = 11;                   // how far the fire runs by the end of step 2
+const CAMS = [[3, 6], [45, 44]];
+const LINE = [[0, 33], [10, 33], [19, 31.5], [30, 34], [48, 32]];
+
+const canvas = document.querySelector(".square canvas"), ctx = canvas.getContext("2d");
+const clockEl = document.querySelector(".square .clock");
+const steps = [...document.querySelectorAll(".step")];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+function size() {
+  const r = canvas.getBoundingClientRect(), d = devicePixelRatio || 1;
+  canvas.width = r.width * d; canvas.height = r.height * d;
+}
+addEventListener("resize", size); size();
+
+function draw(t, now) {
+  // t runs 0..3: one unit per step.
+  const W = canvas.width, c = W / N;
+  ctx.clearRect(0, 0, W, W);
+  const p1 = clamp(t), p2 = clamp(t - 1), p3 = clamp(t - 2);
+  const S = MAX_S * ease(p2) + 4 * p3;        // fire keeps running a little in step 3
+  const sat = ease(clamp(p3 * 1.6));
+
+  // The grid of dots, always there underneath.
+  ctx.fillStyle = `rgba(${INK},.16)`;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) ctx.fillRect((i + .5) * c - c * .07, (j + .5) * c - c * .07, c * .14, c * .14);
+
+  // The power line and its sensors (step 1).
+  const lineA = 1 - .6 * clamp(p2 * 2);
+  ctx.strokeStyle = `rgba(${INK},${.55 * lineA})`; ctx.lineWidth = Math.max(1, c * .12);
+  ctx.beginPath(); LINE.forEach(([x, y], k) => ctx[k ? "lineTo" : "moveTo"](x * c, (y + .5) * c)); ctx.stroke();
+  [[8, 32], [22, 32], [36, 33]].forEach(([x, y]) => {
+    ctx.fillStyle = "#fff"; ctx.strokeStyle = `rgba(${INK},${lineA})`; ctx.lineWidth = Math.max(1, c * .1);
+    ctx.fillRect((x + .2) * c, (y + .2) * c, c * .6, c * .6); ctx.strokeRect((x + .2) * c, (y + .2) * c, c * .6, c * .6);
+  });
+
+  // Cameras and their bearings, crossing on the fire.
+  const bear = ease(clamp((p1 - .35) / .45)) * (1 - clamp(p2 * 3));
+  CAMS.forEach(([x, y]) => {
+    ctx.strokeStyle = `rgba(${INK},${.8 * bear})`; ctx.lineWidth = Math.max(1, c * .08); ctx.setLineDash([c * .4, c * .3]);
+    const fx = (IGN[0] + .5) * c, fy = (IGN[1] + .5) * c, sx = (x + .5) * c, sy = (y + .5) * c;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (fx - sx) * bear, sy + (fy - sy) * bear); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = `rgba(${INK},${clamp(p1 * 3) * (1 - clamp(p2 * 3))})`;
+    ctx.beginPath(); ctx.arc(sx, sy, c * .55, 0, 7); ctx.fill();
+  });
+
+  // The fire cells: bright at the front, settling into darker ink behind it.
+  if (S > 0) for (let k = 0; k < ARR.length; k++) {
+    const a = ARR[k];
+    if (a > S) continue;
+    const i = k % N, j = (k / N) | 0, age = S - a;
+    const front = age < 1.6;
+    ctx.fillStyle = front ? `rgba(${RED},${.95 - .35 * sat})` : `rgba(${INK},${(.25 + .55 * clamp(1 - a / MAX_S)) * (1 - .45 * sat)})`;
+    ctx.fillRect(i * c + c * .08, j * c + c * .08, c * .84, c * .84);
+  }
+
+  // The first signal: one cell, pulsing, before anything has spread.
+  const sig = clamp(p1 * 4) * (1 - clamp(p2 * 4));
+  if (sig > 0) {
+    const ph = (now / 1300) % 1;
+    ctx.fillStyle = `rgba(${RED},${sig})`;
+    ctx.fillRect(IGN[0] * c + c * .08, IGN[1] * c + c * .08, c * .84, c * .84);
+    ctx.strokeStyle = `rgba(${RED},${sig * (1 - ph)})`; ctx.lineWidth = Math.max(1, c * .1);
+    ctx.beginPath(); ctx.arc((IGN[0] + .5) * c, (IGN[1] + .5) * c, c * (.8 + 4 * ph), 0, 7); ctx.stroke();
+  }
+
+  // Satellite pixels: 6x6 cells each, swept in west to east, outlined
+  // wherever the fire is still burning under them.
+  if (p3 > 0) {
+    const P = 6, sweep = clamp(p3 * 1.4) * N;
+    ctx.fillStyle = `rgba(${INK},.05)`; ctx.fillRect(Math.max(0, sweep - 10) * c, 0, Math.min(10, sweep) * c, W);
+    for (let pj = 0; pj < N; pj += P) for (let pi = 0; pi < N && pi < sweep; pi += P) {
+      let hot = 0;
+      for (let j = pj; j < pj + P; j++) for (let i = pi; i < pi + P; i++) { const a = ARR[j * N + i]; if (a <= S && S - a < 5) hot++; }
+      if (hot > 2) {
+        ctx.strokeStyle = `rgba(${INK},.95)`; ctx.lineWidth = Math.max(1.5, c * .16);
+        ctx.strokeRect(pi * c + c * .2, pj * c + c * .2, P * c - c * .4, P * c - c * .4);
+      }
+    }
+  }
+
+  // The clock: one fire, one clock.
+  const mins = 14 * 60 + 2 + (t > .5 ? 6 : 0) + p2 * 240 + p3 * 900;
+  const day = 1 + Math.floor(mins / 1440), m = Math.round(mins % 1440);
+  clockEl.textContent = `DAY ${day}  ${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+const story = document.getElementById("story");
+const progress = () => { const r = story.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+let t = 0, shown = -1;
+(function tick(now) {
+  const target = progress() * 3.2;          // a little rest after step 3
+  t += (target - t) * .12;
+  if (location.hash === "#snap" || Math.abs(target - t) < .002) t = target;
+  draw(Math.min(t, 3), now);
+  const s = Math.min(2, Math.floor(t));
+  if (s !== shown) { shown = s; steps.forEach((el, i) => el.classList.toggle("on", i === s)); }
+  requestAnimationFrame(tick);
+})(0);
+</script>
+</body>
+</html>
