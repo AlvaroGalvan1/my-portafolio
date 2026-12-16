@@ -28,12 +28,12 @@ export default function Steps({ lang }: { lang: Locale }) {
 
   return (
     <section className="px-4 pt-10 sm:px-16">
-      <div className="mx-auto grid max-w-5xl gap-8 rounded-2xl bg-neutral-900 p-6 text-brand-cream sm:p-8 md:grid-cols-2">
+      <div className="mx-auto grid max-w-5xl gap-8 border-[1.5px] border-brand-maroon bg-white p-6 text-brand-maroon sm:p-8 md:grid-cols-2">
         <div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl uppercase leading-tight sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold uppercase leading-tight sm:text-4xl">
             {copy.heading}
           </h1>
-          <p className="mt-3 max-w-sm font-sans text-base text-brand-cream/80">{copy.line}</p>
+          <p className="mt-3 max-w-sm font-sans text-base text-brand-maroon/80">{copy.line}</p>
         </div>
         <ol aria-label={copy.label} className="flex flex-col gap-1 font-sans">
           {copy.steps.map((title, i) => {
@@ -46,13 +46,13 @@ export default function Steps({ lang }: { lang: Locale }) {
                   onClick={() => pick(i)}
                   onFocus={() => pick(i)}
                   className={`flex min-h-11 w-full items-center gap-3 py-1.5 text-left text-base font-bold uppercase transition-colors ${
-                    on ? "text-brand-cream" : "text-brand-cream/55 hover:text-brand-cream"
+                    on ? "text-brand-maroon" : "text-brand-maroon/55 hover:text-brand-maroon"
                   }`}
                 >
                   <span
                     aria-hidden
                     className={`grid size-7 flex-none place-items-center rounded-full border-2 text-xs ${
-                      on ? "border-brand-orange bg-brand-orange text-neutral-900" : "border-brand-cream/30"
+                      on ? "border-brand-maroon bg-brand-maroon text-white" : "border-brand-maroon/30"
                     }`}
                   >
                     {i + 1}
