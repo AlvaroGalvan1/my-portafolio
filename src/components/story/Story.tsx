@@ -7,12 +7,13 @@ import { fuegoLogo } from "./fuego-logo";
 import { storyContent } from "./story.content";
 import { mountStory } from "./story-map";
 
-// One fire, told on one real map, one step per company. The orange page
-// stays as a frame and the map is a card inside it, pinned while the steps
+// One fire, told on one real map, one step per company. The white page
+// stays as a frame and the map is a square inside it, pinned while the steps
 // play as you scroll: four steps, a satellite pass over the same fire, then a
-// zoom out to the Earth and one closing line. The card has a chosen shape (3:4 on a phone, 16:10
-// from `sm`) that it keeps at every width: it is as large as that shape
-// allows in the screen, never stretched to the leftover space.
+// zoom out to the Earth and one closing line. It is a square from `sm`, and
+// 3:4 on a phone, where a square leaves the step text sitting on the fire.
+// It keeps that shape at every width: as large as the screen allows, never
+// stretched to the leftover space. A thin maroon rule draws its edge.
 const LOGOS = [
   { src: "/logos/gridware.svg", alt: "Gridware" },
   { src: "/logos/pano-ai.svg", alt: "Pano AI" },
@@ -37,7 +38,7 @@ export default function Story({ lang }: { lang: Locale }) {
     // rather than a long thumb-ache of pinned scrolling before the page moves on.
     <section ref={section} className="relative h-[540svh] sm:h-[760svh]">
       <div className="sticky top-[var(--nav-h)] flex h-[calc(100svh-var(--nav-h))] items-center justify-center px-3 sm:px-6">
-        <div className="relative aspect-(--r) w-[min(100%,calc((100svh-var(--nav-h)-3rem)*var(--r)))] overflow-hidden rounded-3xl bg-[#f6f3ee] shadow-[0_30px_70px_-30px_rgba(59,19,15,.55)] [--r:.75] sm:[--r:1.6]">
+        <div className="relative aspect-(--r) w-[min(100%,calc((100svh-var(--nav-h)-3rem)*var(--r)))] overflow-hidden border-[1.5px] border-brand-maroon bg-[#f6f3ee] [--r:.75] sm:[--r:1]">
           <svg
             viewBox="0 0 400 400"
             preserveAspectRatio="xMidYMid slice"

@@ -13,24 +13,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <main className="bg-brand-orange pb-[10svh]">
+      <main className="bg-white pb-[10svh]">
         {/* Exactly the screen under the nav, so the story starts the moment
             the hero leaves, and a small cue at the foot says there is more. */}
         <section id="hero" className="relative grid min-h-[calc(100svh-var(--nav-h))] place-items-center px-6 pb-20 pt-10">
           <div className="flex flex-col items-center text-center">
-            {/* The site's display face, as large as the screen allows: by
-                width on phones, by height on short laptops. A touch of
-                tracking keeps the heavy caps apart, and the line height
-                leaves room for the accent on Galván. */}
-            <h1 className="font-[family-name:var(--font-display)] text-[min(19vw,27svh)] leading-[1.1] tracking-[0.02em] text-brand-maroon">
+            {/* The site's monospace in bold, as large as the screen allows:
+                by width on phones, by height on short laptops. Tight
+                tracking, since a monospace already spaces its letters wide,
+                and the line height leaves room for the accent on Galván. */}
+            <h1 className="font-[family-name:var(--font-display)] text-[min(16vw,24svh)] font-bold leading-[1.05] tracking-[-0.03em] text-brand-maroon">
               Álvaro
               <br />
               Galván
             </h1>
-            <p className="mt-4 max-w-[22ch] font-sans text-xl font-semibold text-brand-maroon sm:max-w-none sm:text-2xl">
+            <p className="mt-4 max-w-[22ch] font-sans text-xl font-medium text-brand-maroon sm:max-w-none sm:text-2xl">
               {heroContent[lang].tagline}
             </p>
-            <p className="mt-2 font-sans text-base font-medium text-brand-maroon/80 sm:text-lg">
+            <p className="mt-2 font-sans text-base text-brand-maroon/60 sm:text-lg">
               {heroContent[lang].identity}
             </p>
             <Button href={`/${lang}/work-with-me`} className="mt-8">

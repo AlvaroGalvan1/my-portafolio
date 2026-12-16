@@ -56,6 +56,13 @@
      of chrome, and a resize observer for two numbers is not a trade worth
      making. If Nav's padding or type size changes, change these. */
   --nav-h: 3.75rem;
+
+  /* One face for the whole site, IBM Plex Mono (loaded in layout.tsx as
+     --font-plex). The old names stay as aliases, so every component that
+     asks for Geist, Geist Mono or the display face gets Plex. */
+  --font-geist-sans: var(--font-plex);
+  --font-geist-mono: var(--font-plex);
+  --font-display: var(--font-plex);
 }
 
 @media (min-width: 640px) {

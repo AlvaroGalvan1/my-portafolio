@@ -46,7 +46,7 @@ export default function Nav({ lang }: { lang: Locale }) {
     <nav
       aria-label={t.label}
       style={{ zIndex: Z.NAV }}
-      className="sticky top-0 flex items-center justify-between gap-2 bg-brand-maroon px-3 py-2 font-sans text-sm font-semibold text-brand-cream print:hidden sm:px-16"
+      className="sticky top-0 flex items-center justify-between gap-2 border-b border-brand-maroon/10 bg-white/90 px-3 py-2 font-sans text-sm font-medium text-brand-maroon backdrop-blur print:hidden sm:px-16"
     >
       {/* Hidden, not removed: the links stay put when the name fades in.
           `inert` takes it out of the tab order and the accessibility tree
@@ -55,7 +55,7 @@ export default function Nav({ lang }: { lang: Locale }) {
         href={`/${lang}`}
         aria-label={t.home}
         inert={!nameShown}
-        className={`inline-flex min-h-11 items-center whitespace-nowrap font-[family-name:var(--font-display)] text-xs tracking-wide transition-opacity duration-300 motion-reduce:transition-none sm:text-lg ${
+        className={`inline-flex min-h-11 items-center whitespace-nowrap text-xs font-bold tracking-wide transition-opacity duration-300 motion-reduce:transition-none sm:text-lg ${
           nameShown ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -70,8 +70,8 @@ export default function Nav({ lang }: { lang: Locale }) {
               <Link
                 href={link.href}
                 aria-current={current ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center whitespace-nowrap px-1.5 hover:text-brand-yellow sm:px-3 ${
-                  current ? "text-brand-yellow underline decoration-2 underline-offset-8" : ""
+                className={`inline-flex min-h-11 items-center whitespace-nowrap px-1.5 decoration-2 underline-offset-8 hover:underline sm:px-3 ${
+                  current ? "font-bold underline" : ""
                 }`}
               >
                 {link.label}

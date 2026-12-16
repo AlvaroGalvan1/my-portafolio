@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { Geist, Geist_Mono, Bungee } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "@/content/site";
 import { BCP47, LOCALES, isLocale } from "@/content/i18n";
@@ -9,27 +9,21 @@ import Footer from "@/components/shell/Footer";
 import Nav from "@/components/shell/Nav";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const bungee = Bungee({
-  variable: "--font-display",
-  weight: "400",
+// The site's face: one monospace in three weights. It took over from
+// Geist (body), Geist Mono (labels) and Bungee (display): globals.css points
+// those three variables at this one, so the whole site reads in one voice
+// without touching every component that names them.
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex",
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
 });
 
 // The phone's browser chrome (the status bar on iOS, the address bar on
 // Android) takes this colour, so the top of the screen runs straight into
-// the maroon nav instead of a white strip above it.
+// the white bar instead of a coloured strip above it.
 export const viewport: Viewport = {
-  themeColor: "#7a1710",
+  themeColor: "#ffffff",
 };
 
 // Both languages, both built. Two static pages rather than one page that
@@ -106,7 +100,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${bungee.variable} h-full antialiased`}
+      className={`${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Nav lang={lang} />
