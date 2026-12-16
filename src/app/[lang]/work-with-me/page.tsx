@@ -44,7 +44,7 @@ export default async function WorkWithMePage({ params }: PageProps<"/[lang]/work
   const line = costLine[lang];
 
   return (
-    <main className="flex-1 bg-brand-orange pb-12">
+    <main className="flex-1 bg-white pb-12">
       <Steps lang={lang} />
       <section className="px-4 pt-6 sm:px-16">
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1.4fr_1fr]">

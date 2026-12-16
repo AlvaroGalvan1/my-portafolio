@@ -34,7 +34,7 @@ export default async function WallPage({ params }: PageProps<"/[lang]/wall">) {
   if (!isLocale(lang)) notFound();
 
   return (
-    <main className="flex flex-1 flex-col bg-brand-brick">
+    <main className="flex flex-1 flex-col bg-white">
       <h1 className="sr-only">{META[lang].title}</h1>
       <Wall locale={lang} />
     </main>

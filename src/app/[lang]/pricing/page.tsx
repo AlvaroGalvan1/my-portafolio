@@ -30,7 +30,7 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
   if (!isLocale(lang)) notFound();
 
   return (
-    <main className="flex-1 bg-brand-orange">
+    <main className="flex-1 bg-white">
       <Rates lang={lang} />
     </main>
   );

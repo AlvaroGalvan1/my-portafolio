@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   if (!isLocale(lang)) notFound();
 
   return (
-    <main className="flex-1 bg-brand-orange">
+    <main className="flex-1 bg-white">
       <About lang={lang} />
     </main>
   );

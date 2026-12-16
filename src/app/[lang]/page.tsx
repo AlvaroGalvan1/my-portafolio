@@ -18,20 +18,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             the hero leaves, and a small cue at the foot says there is more. */}
         <section id="hero" className="relative grid min-h-[calc(100svh-var(--nav-h))] place-items-center px-6 pb-20 pt-10">
           <div className="flex flex-col items-center text-center">
-            {/* The site's monospace in bold, as large as the screen allows:
-                by width on phones, by height on short laptops. Tight
-                tracking, since a monospace already spaces its letters wide,
-                and the line height leaves room for the accent on Galván. */}
-            <h1 className="font-[family-name:var(--font-display)] text-[min(16vw,24svh)] font-bold leading-[1.05] tracking-[-0.03em] text-brand-maroon">
-              Álvaro
-              <br />
-              Galván
+            {/* A small greeting sits high, over the name; the name is the
+                one big thing, as large as the screen allows: by width on
+                phones, by height on short laptops. Tight tracking, since a
+                monospace already spaces its letters wide. */}
+            <h1 className="text-brand-maroon">
+              <span className="block font-sans text-xl font-medium text-brand-maroon/60 sm:text-3xl">{heroContent[lang].greeting}</span>
+              <span className="mt-1 block font-[family-name:var(--font-display)] text-[min(22vw,30svh)] font-bold leading-[1.05] tracking-[-0.03em]">
+                Álvaro
+              </span>
             </h1>
             <p className="mt-4 max-w-[22ch] font-sans text-xl font-medium text-brand-maroon sm:max-w-none sm:text-2xl">
               {heroContent[lang].tagline}
-            </p>
-            <p className="mt-2 font-sans text-base text-brand-maroon/60 sm:text-lg">
-              {heroContent[lang].identity}
             </p>
             <Button href={`/${lang}/work-with-me`} className="mt-8">
               {heroContent[lang].cta}

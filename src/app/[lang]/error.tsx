@@ -6,7 +6,7 @@
 // default error page.
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-brand-cream px-6 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-6 text-center">
       <h1 className="font-[family-name:var(--font-display)] text-4xl text-brand-red">
         Something broke
       </h1>

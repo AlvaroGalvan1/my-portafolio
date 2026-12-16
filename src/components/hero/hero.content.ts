@@ -1,11 +1,9 @@
 import type { Locale } from "@/content/i18n";
 
-// The Home hero's copy, en + es.
-export const heroContent: Record<Locale, { tagline: string; identity: string; cta: string }> = {
-  en: { tagline: "I build software for wildfire.", identity: "Geospatial engineer, San Francisco", cta: "Let's build together" },
-  es: {
-    tagline: "Construyo software para incendios forestales.",
-    identity: "Ingeniería geoespacial, San Francisco",
-    cta: "Construyamos juntos",
-  },
+// The Home hero's copy, en + es: a small greeting above the name, the name
+// itself (written in the page, the same in both languages), one line on
+// what I do, and the button.
+export const heroContent: Record<Locale, { greeting: string; tagline: string; cta: string }> = {
+  en: { greeting: "Hola, soy", tagline: "and I build software for climate.", cta: "Let's build together" },
+  es: { greeting: "Hola, soy", tagline: "y construyo software para el clima.", cta: "Construyamos juntos" },
 };
