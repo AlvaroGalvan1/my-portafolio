@@ -433,41 +433,14 @@ the many readers who won't know the acronym.
 # 📊 ANALYTICS
 
 <a id="n2"></a>
-## N2 🟢 Custom click events
+## N2 ✅ Usage numbers
 
-Vercel Web Analytics is installed and rendering (`<Analytics />` in
-`layout.tsx`). Page views, referrers and countries are already coming in
-— assuming the dashboard toggle is on (Project → Analytics → Enable; 🔴
-only you can do that part).
+PostHog, cookieless, live domain only: page views, Wall section opened,
+agent opened, CV, email and outbound links, contact form. Every event name
+is in `src/lib/analytics.ts`. Hunter reads the daily totals.
 
-What's left is the part with the real value:
-
-- **Wall tile opened, with the tile `id` as a property** — *the single most
-  useful number on this site.* It tells you which pieces earn their place
-  and which should be cut, which is what [W3](#w3) needs to know.
-- **"Download CV" clicked** (`About.tsx`) — now the *only* route to your job
-  history, so this number matters more than it did.
-- **Contact modal opened**, and separately, **form actually submitted** —
-  the gap between those two is the real conversion story.
-- **Outbound clicks** — the three footer socials, LANDFIRE's viewer, the
-  credit-badge links, LinkedIn post links.
-- **Wall scroll depth** — how far people get before giving up. Fire at two
-  or three milestones, not continuously.
-
-Keep event names in one small module, not as inline strings across
-components: a mistyped event name doesn't error, it just silently never
-appears in the dashboard, and you won't notice for weeks.
-
-> **Prompt:** *Vercel Web Analytics is live on this project. Add custom
-> event tracking. Create one module holding every event name as a typed
-> constant — no inline string literals in components. Track: a Wall tile
-> opened in the lightbox with the tile id as a property; the Download CV
-> click; the contact modal opening and the form submitting as two separate
-> events; outbound clicks on the footer socials and external tile links;
-> and Wall scroll depth at two or three milestones. Read
-> `src/components/gallery/HorizontalGallery.tsx`,
-> `src/components/sections/About.tsx`, `Footer.tsx`, and
-> `src/components/contact/` first.*
+Open the site once with `?me=1` on each of your own browsers, so your
+visits are not counted. `/hola`, the QR card's page, is not counted yet.
 
 ---
 

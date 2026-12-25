@@ -4,6 +4,7 @@ import { useState } from "react";
 import Button from "@/components/ui/Button";
 import type { Locale } from "@/content/i18n";
 import { CONTACT_EMAIL } from "@/content/socials";
+import { track } from "@/lib/analytics";
 import { contactContent } from "./contact.content";
 
 const FIELD =
@@ -25,6 +26,7 @@ export default function Contact({ lang }: { lang: Locale }) {
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
       copy.subject,
     )}&body=${encodeURIComponent(body)}`;
+    track("contact_submitted");
     setSent(true);
   }
 

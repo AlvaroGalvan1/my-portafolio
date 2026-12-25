@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { track } from "@/lib/analytics";
 import type { QuadrantId, QuadrantTheme } from "./wall.content";
 
 type Quadrant = {
@@ -22,6 +23,10 @@ const ORIGIN: Record<QuadrantId, string> = {
   d: "100% 100%",
 };
 
+// What a section is called in the usage numbers: a name, because the letter
+// is only a place on the stage, and the same one in both languages.
+const SECTION: Record<QuadrantId, string> = { a: "agents", b: "brand", c: "climate", d: "apps" };
+
 // Below `sm` the quadrants stack, each already the full width, so there is
 // nothing to zoom into: the titles do nothing there.
 const ZOOMS = "(min-width: 640px)";
@@ -30,6 +35,7 @@ export default function WallStage({ quadrants, backLabel }: { quadrants: Quadran
   const [zoomed, setZoomed] = useState<QuadrantId | null>(null);
   const toggle = (id: QuadrantId) => {
     if (!window.matchMedia(ZOOMS).matches) return;
+    if (zoomed !== id) track("wall_section_opened", { section: SECTION[id] });
     setZoomed(zoomed === id ? null : id);
   };
 
