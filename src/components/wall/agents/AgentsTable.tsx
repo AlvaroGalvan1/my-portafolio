@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import Character, { AGENT_SCRIPTS, FEET } from "./Characters";
+import { track } from "@/lib/analytics";
 import type { AgentId } from "./agents.content";
 
 type Agent = { id: AgentId; name: string; tag: string; does: string };
@@ -71,6 +72,7 @@ export default function AgentsTable({ agents, hint, close }: { agents: Agent[]; 
                 aria-describedby={isOpen ? `agent-${agent.id}-says` : undefined}
                 onClick={(event) => {
                   event.stopPropagation();
+                  if (!isOpen) track("agent_opened", { agent: agent.id });
                   setOpen(isOpen ? null : agent.id);
                 }}
                 // The button ends at the feet; the square stage hangs below it,
